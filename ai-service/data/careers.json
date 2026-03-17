@@ -1,0 +1,92 @@
+﻿[
+  {
+    "title": "Data Scientist",
+    "skills": ["Python", "SQL", "Machine Learning", "Statistics", "Data Visualization"],
+    "learningPath": [
+      "Learn Python for Data Science",
+      "Study Statistics and Probability",
+      "Learn Machine Learning Algorithms",
+      "Build Data Analysis Projects"
+    ]
+  },
+  {
+    "title": "Data Analyst",
+    "skills": ["SQL", "Statistics", "Excel", "Data Visualization", "Business Analysis"],
+    "learningPath": [
+      "Master Excel and data cleaning",
+      "Learn SQL for analytics",
+      "Build dashboards and reports",
+      "Practice business case studies"
+    ]
+  },
+  {
+    "title": "ML Engineer",
+    "skills": ["Python", "Machine Learning", "Deep Learning", "Docker", "AWS"],
+    "learningPath": [
+      "Strengthen Python and ML basics",
+      "Learn model deployment",
+      "Practice MLOps and Docker",
+      "Build end-to-end ML projects"
+    ]
+  },
+  {
+    "title": "Full Stack Developer",
+    "skills": ["JavaScript", "React", "Node.js", "SQL", "Problem Solving"],
+    "learningPath": [
+      "Learn modern JavaScript",
+      "Build React applications",
+      "Create APIs with Node.js",
+      "Deploy full stack projects"
+    ]
+  },
+  {
+    "title": "Business Analyst",
+    "skills": ["Excel", "Communication", "Business Analysis", "Project Management"],
+    "learningPath": [
+      "Improve communication and documentation",
+      "Learn requirement gathering",
+      "Practice data-driven decision making",
+      "Build stakeholder management skills"
+    ]
+  },
+  {
+    "title": "DevOps Engineer",
+    "skills": ["Docker", "AWS", "Python", "Problem Solving"],
+    "learningPath": [
+      "Learn Docker and container basics",
+      "Study cloud fundamentals",
+      "Set up CI/CD pipelines",
+      "Practice infrastructure automation"
+    ]
+  },
+  {
+    "title": "Cybersecurity Analyst",
+    "skills": ["Networking", "Linux", "Security", "Risk Assessment", "Python"],
+    "learningPath": [
+      "Learn security fundamentals",
+      "Study networking and Linux",
+      "Practice threat modeling",
+      "Build incident response skills"
+    ]
+  },
+  {
+    "title": "Product Manager",
+    "skills": ["Communication", "Leadership", "Project Management", "Analytics"],
+    "learningPath": [
+      "Learn product discovery",
+      "Improve stakeholder communication",
+      "Practice roadmap planning",
+      "Build data-informed decisions"
+    ]
+  },
+  {
+    "title": "UX Designer",
+    "skills": ["Design Thinking", "Figma", "User Research", "Prototyping"],
+    "learningPath": [
+      "Learn UX fundamentals",
+      "Practice user interviews",
+      "Create wireframes and prototypes",
+      "Build portfolio case studies"
+    ]
+  }
+]

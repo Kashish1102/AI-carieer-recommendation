@@ -1,0 +1,81 @@
+﻿CREATE DATABASE IF NOT EXISTS careerai;
+USE careerai;
+
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(120) UNIQUE NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS user_profiles (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id BIGINT NOT NULL,
+  education_level VARCHAR(100),
+  interests TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS skills (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(100) UNIQUE NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS user_skills (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id BIGINT NOT NULL,
+  skill_id BIGINT NOT NULL,
+  source ENUM('manual','resume') DEFAULT 'manual',
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (skill_id) REFERENCES skills(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS careers (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  title VARCHAR(120) NOT NULL,
+  description TEXT,
+  median_salary INT,
+  demand_level VARCHAR(20)
+);
+
+CREATE TABLE IF NOT EXISTS career_skills (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  career_id BIGINT NOT NULL,
+  skill_id BIGINT NOT NULL,
+  weight FLOAT DEFAULT 1.0,
+  FOREIGN KEY (career_id) REFERENCES careers(id) ON DELETE CASCADE,
+  FOREIGN KEY (skill_id) REFERENCES skills(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS recommendations (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id BIGINT NOT NULL,
+  career_id BIGINT NOT NULL,
+  match_score FLOAT NOT NULL,
+  missing_skills JSON,
+  learning_path JSON,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (career_id) REFERENCES careers(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS recommendation_history (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id BIGINT NOT NULL,
+  payload JSON NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS job_trends (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  role VARCHAR(120) NOT NULL,
+  soc_code VARCHAR(20),
+  growth_percent FLOAT NOT NULL,
+  median_pay INT NOT NULL,
+  projection_period VARCHAR(30),
+  source TEXT,
+  updated_at DATE
+);

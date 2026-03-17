@@ -1,0 +1,24 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-grid {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(79, 91, 213, 0.35), transparent 35%),
+    radial-gradient(circle at 80% 20%, rgba(255, 92, 53, 0.35), transparent 35%),
+    radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.05), transparent 40%);
+}
